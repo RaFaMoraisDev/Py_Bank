@@ -1,5 +1,7 @@
 from Telas.ajuda import mostrar_ajuda
 from Telas.login import mostrar_login 
+from Telas.cadastro import mostrar_cadastro
+
 import time
 
 VERDE = "\033[92m"
@@ -50,7 +52,8 @@ while True:
         print("|     Abrindo cadastro de conta...  |")
         print("=====================================" + RESET)
         time.sleep(1)
-        break
+        mostrar_cadastro(usuarios)
+
     elif opcao == "2":
         print(VERDE+"=====================================")
         print("|     Abrindo tela de Login...      |")

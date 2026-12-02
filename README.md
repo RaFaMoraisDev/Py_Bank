@@ -13,7 +13,7 @@ Atualmente, o sistema conta com:
 - [x] Animação de carregamento do sistema.
 - [x] Navegação por opções numéricas.
 - [x] Identificação de opções inválidas.
-- [ ] Abertura de conta.
+- [x] Abertura de conta.
 - [x] Login de usuário.
 - [x] Central de ajuda.
 
