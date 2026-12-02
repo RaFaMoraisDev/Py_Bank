@@ -7,7 +7,8 @@ RESET = "\033[0m"
 
 
 def mostrar_login(usuarios):
-    """Exibe a tela de login e valida os dados cadastrados nesta execução."""
+    #Exibe a tela de login. 
+    #Sincronizar função com cadastro, depois.
 
     while True:
         print(VERDE)

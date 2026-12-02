@@ -14,7 +14,7 @@ Atualmente, o sistema conta com:
 - [x] Navegação por opções numéricas.
 - [x] Identificação de opções inválidas.
 - [ ] Abertura de conta.
-- [ ] Login de usuário.
+- [x] Login de usuário.
 - [x] Central de ajuda.
 
 ## 🛠️ Tecnologias utilizadas
