@@ -1,5 +1,5 @@
 from Telas.ajuda import mostrar_ajuda
-
+from Telas.login import mostrar_login 
 import time
 
 VERDE = "\033[92m"
@@ -7,6 +7,8 @@ RESET = "\033[0m"
 
 AZUL = "\033[34m"
 VERMELHO = "\033[91m"
+
+usuarios = []
 
 print()
 print("Carregando", end=" ", flush=True)
@@ -54,7 +56,7 @@ while True:
         print("|     Abrindo tela de Login...      |")
         print("=====================================" + RESET)
         time.sleep(1)
-        break
+        mostrar_login(usuarios)
     elif opcao == "3":
         print(VERDE+"=====================================")
         print("|     Abrindo tela de ajuda...      |")
