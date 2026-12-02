@@ -29,7 +29,7 @@ while True:
     print("|           PyBank             |")
     print("|     Simples. Digital. Seu.   |")
     print("================================")
-    print("|             MENU             |")
+    print("|       MENU  PRINCIPAL        |")
     print("|                              |")
     print("| 1 - Abra sua Conta           |")
     print("| 2 - Faça Login               |")
