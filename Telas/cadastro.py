@@ -1,4 +1,6 @@
 import time
+import random                      # gerar número e CVV do cartão
+from datetime import date          # calcular a validade
 
 AZUL = "\033[34m"
 VERMELHO = "\033[91m"
@@ -8,6 +10,58 @@ RESET = "\033[0m"
 
 def _somente_numeros(valor):
     return "".join(caractere for caractere in valor if caractere.isdigit())
+
+
+
+def _gerar_numero_cartao(usuarios):
+    """Gera um número de 16 dígitos que ainda não pertença a outro cartão."""
+    while True:
+        # Prefixo fixo "5" (identifica a bandeira fictícia) + 15 dígitos aleatórios
+        numero = "5" + "".join(str(random.randint(0, 9)) for _ in range(15))
+
+        
+        if not any(u.get("cartao", {}).get("numero") == numero for u in usuarios):
+            return numero
+
+
+def _gerar_validade():
+    """Retorna a validade no formato MM/AA (5 anos a partir de hoje)."""
+    hoje = date.today()
+    ano = (hoje.year + 5) % 100  # pega só os 2 últimos dígitos do ano
+    return "{:02d}/{:02d}".format(hoje.month, ano)
+
+
+def _criar_cartao(nome, usuarios):
+    """Cria o cartão que ficará anexado à conta do cliente."""
+    return {
+        "numero": _gerar_numero_cartao(usuarios),
+        "validade": _gerar_validade(),
+        "cvv": "{:03d}".format(random.randint(0, 999)),  # 3 dígitos, com zero à esquerda
+        "titular": nome.upper(),   # nome impresso no cartão
+        "bandeira": "PyCard",
+        "tipo": "Débito",
+    }
+
+
+def _mostrar_cartao(cartao):
+    """Exibe o cartão no terminal, no mesmo estilo das telas do PyBank."""
+    
+    numero = " ".join(cartao["numero"][i:i + 4] for i in range(0, 16, 4))
+
+    print(VERDE)
+    print("================================")
+    print("|           PyBank             |")
+    print("|        SEU NOVO CARTÃO       |")
+    print("================================")
+    print("| {:<28} |".format(cartao["bandeira"] + " " + cartao["tipo"]))
+    print("|                              |")
+    print("| {:<28} |".format(numero))
+    print("|                              |")
+    print("| {:<28} |".format("Validade: " + cartao["validade"] + "   CVV: " + cartao["cvv"]))
+    print("| {:<28} |".format(cartao["titular"][:28]))  # corta nomes muito longos
+    print("================================")
+    print(RESET)
+
 
 
 def mostrar_cadastro(usuarios):
@@ -64,14 +118,23 @@ def mostrar_cadastro(usuarios):
                 return
             continue
 
+        
+        cartao = _criar_cartao(nome, usuarios)
+
         usuarios.append({
             "nome": nome,
             "cpf": cpf,
             "email": email,
             "telefone": telefone,
             "senha": senha,
+            "cartao": cartao,  #cartão anexado à conta do cliente
         })
         print(VERDE + "\\nConta cadastrada com sucesso!" + RESET)
+
+        
+        print("Parabéns! Seu cartão já foi gerado e vinculado à sua conta:")
+        _mostrar_cartao(cartao)
+
         print("Agora você já pode acessar o PyBank pela opção Faça Login.")
         input("Pressione ENTER para voltar ao menu...")
         return
