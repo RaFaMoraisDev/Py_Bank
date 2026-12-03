@@ -16,6 +16,20 @@ Atualmente, o sistema conta com:
 - [x] Abertura de conta.
 - [x] Login de usuário.
 - [x] Central de ajuda.
+- [x] Saudação com nome e saldo do cliente após o login.
+- [x] Saldo inicial de R$ 1.000,00 para novos clientes.
+- [x] Cartão de débito gerado automaticamente na abertura de conta.
+- [x] Consulta de cartões (dados do cartão de débito e de crédito).
+- [x] Criação de cartão de crédito (limite inicial de R$ 500,00).
+- [x] Alteração do cartão usado nas transferências (débito ou crédito).
+- [x] Exclusão de cartão (débito ou crédito) com confirmação.
+- [x] Pix/Transferência por chave Pix (e-mail do destinatário).
+- [x] Confirmação da transferência com a senha de login.
+- [x] Bloqueio de transferências para clientes sem cartão.
+- [x] Extrato bancário com histórico de transferências enviadas e recebidas.
+- [x] Alteração de senha com confirmação da senha atual.
+- [x] Exclusão de conta com confirmação (sim/não).
+- [x] Saída da conta (logout).
 
 ## 🛠️ Tecnologias utilizadas
 
