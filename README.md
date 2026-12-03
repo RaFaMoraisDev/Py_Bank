@@ -16,6 +16,7 @@ Atualmente, o sistema conta com:
 - [x] Abertura de conta.
 - [x] Login de usuário.
 - [x] Central de ajuda.
+
 - [x] Saudação com nome e saldo do cliente após o login.
 - [x] Saldo inicial de R$ 1.000,00 para novos clientes.
 - [x] Cartão de débito gerado automaticamente na abertura de conta.
@@ -30,6 +31,11 @@ Atualmente, o sistema conta com:
 - [x] Alteração de senha com confirmação da senha atual.
 - [x] Exclusão de conta com confirmação (sim/não).
 - [x] Saída da conta (logout).
+
+- [x] Cadastro com validação de nome, CPF, e-mail, telefone e senha.
+- [x] Bloqueio de e-mail e CPF já cadastrados.
+- [x] Cartão de débito gerado automaticamente no cadastro (número, validade e CVV).
+- [x] Exibição do cartão ao concluir o cadastro.
 
 ## 🛠️ Tecnologias utilizadas
 
